@@ -58,6 +58,7 @@
       const line = i+2, d = obj.date;
       if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || Number.isNaN(Date.parse(d)) || new Date(d+"T00:00:00Z").toISOString().slice(0,10)!==d)
         throw new Error("Invalid ISO date on CSV line " + line + ".");
+      if (obj.maturity_years === "" || obj.yield_pct === "") throw new Error("Maturity and yield fields cannot be blank on CSV line " + line + ".");
       const maturity = Number(obj.maturity_years), yieldPct = Number(obj.yield_pct);
       if (!Number.isFinite(maturity) || maturity<=0) throw new Error("Maturity must be a finite positive number on CSV line " + line + ".");
       if (!Number.isFinite(yieldPct)) throw new Error("Yield must be finite on CSV line " + line + ".");
