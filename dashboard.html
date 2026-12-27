@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local, dependency-free dashboard for UK, US and European yield curves.">
+  <title>CurveKit | Rates Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <div class="eyebrow">RATES RESEARCH WORKSPACE</div>
+        <h1>CurveKit <span>Market Dashboard</span></h1>
+        <p class="intro">Explore government, OIS and swap curves across the UK, US and Europe. Upload your own observations or start with the illustrative dataset.</p>
+      </div>
+      <div class="header-actions">
+        <label class="button primary" for="csvFile">Upload CSV</label>
+        <input id="csvFile" type="file" accept=".csv,text/csv">
+        <button id="resetDemo" class="button secondary" type="button">Load demo data</button>
+        <button id="downloadDemo" class="button secondary" type="button">Download demo CSV</button>
+      </div>
+    </header>
+
+    <div id="status" class="status" role="status" aria-live="polite">Illustrative demo data loaded. These values are synthetic, not live market quotes.</div>
+
+    <section class="panel filters" aria-label="Dashboard filters">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">EXPLORE</div>
+          <h2>Market and curve</h2>
+        </div>
+        <div class="unit-note">All yields in % · spreads in basis points</div>
+      </div>
+      <div class="filter-grid">
+        <label>Market<select id="marketSelect"></select></label>
+        <label>Curve family<select id="curveTypeSelect"></select></label>
+        <label>Curve<select id="curveNameSelect"></select></label>
+        <label>Short tenor (years)<input id="shortTenor" type="number" min="0.01" step="0.25" value="2"></label>
+        <label>Long tenor (years)<input id="longTenor" type="number" min="0.02" step="0.25" value="10"></label>
+      </div>
+      <p class="hint">A spread is calculated only when both selected tenors exist for the same curve and date. CurveKit does not interpolate missing observations.</p>
+    </section>
+
+    <section class="metric-grid" aria-label="Latest curve metrics">
+      <article class="metric-card">
+        <div class="metric-label" id="spreadLabel">10Y − 2Y SPREAD</div>
+        <div class="metric-value" id="currentSpread">—</div>
+        <div class="metric-sub" id="spreadDate">No observation</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">CHANGE VS PREVIOUS OBSERVATION</div>
+        <div class="metric-value" id="spreadChange">—</div>
+        <div class="metric-sub" id="changeDetail">Change in the selected spread</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">CURVE STATUS</div>
+        <div class="metric-value" id="curveStatus">—</div>
+        <div class="metric-sub" id="curveStatusDetail">Long tenor minus short tenor</div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-label">LATEST OBSERVATION</div>
+        <div class="metric-value date-value" id="latestDate">—</div>
+        <div class="metric-sub" id="observationCount">No curve points</div>
+      </article>
+    </section>
+
+    <section class="chart-grid">
+      <article class="panel chart-panel">
+        <div class="section-heading">
+          <div><div class="eyebrow">LATEST OBSERVATION</div><h2>Yield curve</h2></div>
+          <span class="chart-unit">Yield (%)</span>
+        </div>
+        <canvas id="yieldChart" height="280" aria-label="Latest yield curve chart"></canvas>
+        <p class="chart-caption" id="yieldCaption">Select a curve to view its latest term structure.</p>
+      </article>
+      <article class="panel chart-panel">
+        <div class="section-heading">
+          <div><div class="eyebrow">HISTORICAL SERIES</div><h2>Spread history</h2></div>
+          <span class="chart-unit">Basis points</span>
+        </div>
+        <canvas id="spreadChart" height="280" aria-label="Historical selected spread chart"></canvas>
+        <p class="chart-caption" id="spreadCaption">Historical spread for the selected tenor pair.</p>
+      </article>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading">
+        <div><div class="eyebrow">OBSERVATION LOG</div><h2>Spread calculations</h2></div>
+        <span class="chart-unit" id="historyCount">0 observations</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th id="shortYieldHeader">2Y yield</th><th id="longYieldHeader">10Y yield</th><th>Spread (bp)</th><th>Change (bp)</th><th>Status</th></tr></thead>
+          <tbody id="metricsBody"><tr><td colspan="6" class="empty-row">Load a CSV containing the selected curve and tenor pair.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <strong>CurveKit</strong> · Local analysis only · No market-data feed or trading signal is provided.
+      <span>Government yields, OIS rates and swap rates remain separate curve families. Listed futures prices are not treated as yields.</span>
+    </footer>
+  </main>
+  <script src="dashboard.js"></script>
+</body>
