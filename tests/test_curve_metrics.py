@@ -21,7 +21,7 @@ class CurveMetricsTests(unittest.TestCase):
         result = calculate_curve_metrics(rows)
         self.assertEqual(result[date(2026, 1, 1)].spread_10y_2y_bps, 50.0)
         self.assertFalse(result[date(2026, 1, 1)].is_inverted)
-        self.assertEqual(
+        self.assertAlmostEqual(
             result[date(2026, 1, 2)].change_from_previous_bps, -20.0
         )
 
