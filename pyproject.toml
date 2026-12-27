@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "curvekit"
-version = "0.1.0"
-description = "A small Python toolkit for inspecting government-bond yield curves"
+version = "0.2.0"
+description = "Dependency-free UK, US and European yield-curve analytics and dashboard"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
 authors = [{name = "CurveKit contributors"}]
-keywords = ["fixed-income", "yield-curve", "finance", "research"]
+keywords = ["fixed-income", "yield-curve", "government-bonds", "SONIA", "SOFR", "ESTR", "EURIBOR", "rates-research", "dashboard"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Intended Audience :: Financial and Insurance Industry",
@@ -19,6 +19,8 @@ classifiers = [
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Office/Business :: Financial",
 ]
 
